@@ -1,0 +1,12 @@
+# syntax=docker/dockerfile:1
+# Service: scheduler-service
+# Owner: team-platform
+FROM amazoncorretto:21.0.4-alpine3.20
+LABEL org.opencontainers.image.title="scheduler-service-dev"
+ENV JAVA_TOOL_OPTIONS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+ENV SPRING_PROFILES_ACTIVE=local
+WORKDIR /workspace
+COPY . /workspace
+RUN mkdir -p /workspace/.m2
+EXPOSE 8080 5005
+CMD ["sh","-c","./mvnw spring-boot:run"]
