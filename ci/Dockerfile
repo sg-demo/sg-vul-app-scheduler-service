@@ -2,7 +2,7 @@
 # Service: scheduler-service
 # Owner: team-platform
 ARG APP_VERSION=1.7.0
-FROM eclipse-temurin:21.0.2_13-jdk-jammy
+FROM eclipse-temurin:21.0.5_11-jdk-jammy
 LABEL org.opencontainers.image.title="scheduler-service-ci"
 ENV CI=true MAVEN_OPTS=-Xmx1g
 WORKDIR /build
